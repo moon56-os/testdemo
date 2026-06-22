@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ 星尘集 · 极光幻境</title>
+    <style>
+        :root {
+            --ice-blue: #b3d4e8;
+            --frost: #f5f9fc;
+            --silver: #a8c4d6;
+            --slate: #5f768a;
+            --dark-slate: #314253;
+            --white: #ffffff;
+            --glass-bg: rgba(255, 255, 255, 0.32);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --shadow-sm: 0 4px 30px rgba(70, 90, 110, 0.16);
+            --shadow-hover: 0 35px 70px rgba(50, 70, 90, 0.38);
+            --radius: 32px;
+            --radius-sm: 22px;
+            --radius-xs: 16px;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            font-size: 16px;
+            height: 100%;
+            overflow: hidden;
+        }
+        body {
+            font-family: 'PingFang SC', 'Noto Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: radial-gradient(ellipse at 30% 20%, #d4e2ee 0%, #e4edf5 70%);
+            color: var(--dark-slate);
+            height: 100vh;
+            line-height: 1.7;
+            letter-spacing: 0.03em;
+            overflow: hidden;
+            position: relative;
+            perspective: 1500px;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b3cada;
+            border-radius: 6px;
+        }
+
+        /* 银河背景 */
+        .galaxy-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(ellipse at 18% 48%, rgba(170, 205, 235, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 82% 48%, rgba(190, 215, 242, 0.25) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 78%, rgba(200, 220, 238, 0.2) 0%, transparent 50%);
+            animation: galaxyDrift 30s linear infinite;
+        }
+        @keyframes galaxyDrift {
+            0% {
+                transform: rotate(0deg) scale(1.04);
+            }
+            50% {
+                transform: rotate(2deg) scale(1.01);
+            }
+            100% {
+                transform: rotate(0deg) scale(1.04);
+            }
+        }
+        .star-field {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            background-image: radial-gradient(1px 1px at 10% 20%, #ffffff, transparent), radial-gradient(1.5px 1.5px at 30% 70%, #ffffff, transparent),
+                radial-gradient(1.5px 1.5px at 50% 30%, #ffffff, transparent), radial-gradient(1px 1px at 70% 60%, #ffffff, transparent),
+                radial-gradient(2px 2px at 90% 40%, #ffffff, transparent), radial-gradient(1px 1px at 15% 80%, #ffffff, transparent),
+                radial-gradient(1.5px 1.5px at 65% 15%, #ffffff, transparent), radial-gradient(1px 1px at 85% 85%, #ffffff, transparent),
+                radial-gradient(1.5px 1.5px at 40% 50%, #ffffff, transparent), radial-gradient(1px 1px at 55% 90%, #ffffff, transparent);
+            background-size: 200px 200px;
+            animation: twinkle 8s ease-in-out infinite alternate;
+            opacity: 0.75;
+        }
+        @keyframes twinkle {
+            0% {
+                opacity: 0.45;
+            }
+            100% {
+                opacity: 0.9;
+            }
+        }
+        .grid-lines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.04;
+            background-image: linear-gradient(rgba(110, 145, 175, 0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(110, 145, 175, 0.5) 1px, transparent 1px);
+            background-size: 60px 60px;
+            mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+            -webkit-mask-image: radial-gradient(ellipse at center, black 40%, transparent 75%);
+        }
+        .aurora {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.22;
+            background: linear-gradient(180deg, transparent 0%, rgba(185, 212, 235, 0.45) 30%, rgba(205, 222, 243, 0.35) 50%, transparent 70%);
+            filter: blur(120px);
+            animation: auroraFlow 25s ease-in-out infinite;
+        }
+        @keyframes auroraFlow {
+            0% {
+                transform: translateY(-5%) scaleX(1.1);
+            }
+            50% {
+                transform: translateY(5%) scaleX(0.95);
+            }
+            100% {
+                transform: translateY(-5%) scaleX(1.1);
+            }
+        }
+
+        /* 粒子容器 */
+        .icefall-container,
+        .shooting-star-container,
+        .star-dust-container,
+        .light-dust-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 3;
+            overflow: hidden;
+        }
+        .ice-crystal {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.88);
+            border-radius: 50%;
+            box-shadow: 0 0 14px rgba(185, 212, 240, 0.9), 0 0 30px rgba(165, 195, 228, 0.6);
+            animation: iceFall linear infinite;
+            opacity: 0;
+        }
+        @keyframes iceFall {
+            0% {
+                transform: translateY(-8vh) scale(0.5);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.95;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(108vh) translateX(30px) scale(0.3);
+                opacity: 0;
+            }
+        }
+        .shooting-star {
+            position: absolute;
+            width: 2px;
+            height: 100px;
+            background: linear-gradient(to bottom, rgba(255, 255, 255, 1), rgba(170, 205, 240, 0.1), transparent);
+            border-radius: 50%;
+            box-shadow: 0 0 16px rgba(195, 220, 248, 0.95);
+            animation: shoot linear infinite;
+            opacity: 0;
+        }
+        @keyframes shoot {
+            0% {
+                opacity: 0;
+                transform: translate(0, 0) rotate(-30deg) scale(0.5);
+            }
+            10% {
+                opacity: 1;
+            }
+            30% {
+                opacity: 0;
+                transform: translate(-350px, 450px) rotate(-30deg) scale(1.2);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(-350px, 450px) rotate(-30deg) scale(1.2);
+            }
+        }
+        .star-dust {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+            animation: dustFall linear infinite;
+            opacity: 0;
+            box-shadow: 0 0 12px rgba(200, 225, 255, 0.85);
+        }
+        @keyframes dustFall {
+            0% {
+                transform: translateY(-5vh) rotate(0deg) scale(0.4);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.85;
+            }
+            80% {
+                opacity: 0.55;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(0.1);
+                opacity: 0;
+            }
+        }
+        .light-dust {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #fff;
+            border-radius: 50%;
+            animation: lightFloat linear infinite;
+            opacity: 0;
+            box-shadow: 0 0 8px rgba(200, 225, 255, 0.7);
+        }
+        @keyframes lightFloat {
+            0% {
+                transform: translateY(105vh) translateX(0);
+                opacity: 0;
+            }
+            30% {
+                opacity: 0.6;
+            }
+            70% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(20px);
+                opacity: 0;
+            }
+        }
+
+        /* 鼠标光晕 */
+        .cursor-glow {
+            position: fixed;
+            width: 520px;
+            height: 520px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(195, 220, 243, 0.55) 0%, rgba(185, 212, 240, 0.2) 40%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.5s;
+            filter: blur(5px);
+            will-change: left, top;
+        }
+        .ripple {
+            position: fixed;
+            border-radius: 50%;
+            border: 2px solid rgba(175, 208, 235, 0.85);
+            animation: rippleEffect 1.2s ease-out forwards;
+            pointer-events: none;
+            z-index: 10;
+            box-shadow: 0 0 35px rgba(175, 208, 235, 0.65);
+        }
+        @keyframes rippleEffect {
+            0% {
+                width: 0;
+                height: 0;
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0);
+            }
+            100% {
+                width: 300px;
+                height: 300px;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.24);
+            backdrop-filter: blur(55px);
+            -webkit-backdrop-filter: blur(55px);
+            border-radius: 60px;
+            padding: 12px 22px;
+            box-shadow: 0 15px 50px rgba(65, 90, 115, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.55), 0 0 55px rgba(175, 202, 225, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .nav-btn {
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            color: var(--slate);
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 10px 24px;
+            border-radius: 40px;
+            transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+            letter-spacing: 0.05em;
+            position: relative;
+            font-family: inherit;
+            outline: none;
+            transform-style: preserve-3d;
+        }
+        .nav-btn:hover {
+            color: #1f2e3c;
+            transform: translateY(-4px) scale(1.05);
+            text-shadow: 0 0 24px rgba(195, 220, 243, 0.9);
+        }
+        .nav-btn.active {
+            background: linear-gradient(135deg, #c0d8ea, #acc8dc);
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 10px 35px rgba(115, 150, 180, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.8), 0 0 45px rgba(165, 195, 222, 0.7);
+        }
+        .nav-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #c0d1e0;
+            flex-shrink: 0;
+            margin: 0 5px;
+        }
+
+        /* 页面容器 */
+        .pages-wrapper {
+            position: relative;
+            z-index: 5;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        .page {
+            position: absolute;
+            width: 100%;
+            max-width: 920px;
+            max-height: 82vh;
+            overflow-y: auto;
+            padding: 20px 42px 52px;
+            opacity: 0;
+            transform: translateY(55px) scale(0.92) rotateX(6deg);
+            pointer-events: none;
+            transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1), transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+            scrollbar-width: thin;
+            scrollbar-color: #b3cada transparent;
+        }
+        .page.active {
+            opacity: 1;
+            transform: translateY(0) scale(1) rotateX(0);
+            pointer-events: auto;
+        }
+        .page.exit-up {
+            opacity: 0;
+            transform: translateY(-65px) scale(0.88) rotateX(-8deg);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+        .page.exit-down {
+            opacity: 0;
+            transform: translateY(65px) scale(0.88) rotateX(8deg);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        /* 通用组件 */
+        .section-tag {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: #5f768a;
+            margin-bottom: 10px;
+            padding: 7px 18px;
+            border-radius: 30px;
+            background: rgba(255, 255, 255, 0.48);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(210, 225, 240, 0.75);
+            box-shadow: 0 3px 15px rgba(95, 115, 135, 0.12);
+        }
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+            color: #2f4152;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .frost-text {
+            background: linear-gradient(135deg, #557085, #293b50, #456078);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 3px 12px rgba(145, 175, 210, 0.65));
+        }
+        .card {
+            background: rgba(255, 255, 255, 0.27);
+            backdrop-filter: blur(44px);
+            -webkit-backdrop-filter: blur(44px);
+            border-radius: var(--radius);
+            padding: 42px 38px;
+            box-shadow: var(--shadow-sm), 0 0 0 1px rgba(255, 255, 255, 0.32);
+            border: 1px solid rgba(255, 255, 255, 0.42);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        .card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(215, 232, 250, 0.7) 0%, transparent 68%);
+            opacity: 0;
+            transition: opacity 0.55s;
+            pointer-events: none;
+            z-index: 0;
+            border-radius: var(--radius);
+        }
+        .card:hover::after {
+            opacity: 1;
+        }
+        .card>* {
+            position: relative;
+            z-index: 1;
+        }
+        .card:hover {
+            box-shadow: var(--shadow-hover), 0 0 0 6px rgba(170, 198, 222, 0.6), 0 0 95px rgba(155, 188, 215, 0.45);
+            transform: translateY(-9px) rotateX(2deg) scale(1.03);
+            border-color: rgba(188, 210, 235, 0.92);
+        }
+        .accent-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #9ab9d0;
+            box-shadow: 0 0 16px rgba(155, 185, 215, 0.95), 0 0 30px rgba(155, 185, 215, 0.65);
+            margin: 0 6px;
+            vertical-align: middle;
+            animation: dotPulse 3s ease-in-out infinite;
+        }
+        @keyframes dotPulse {
+            0%,
+            100% {
+                opacity: 0.6;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(2.5);
+            }
+        }
+
+        /* 首页 */
+        .hero-layout {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 34px;
+            padding-top: 30px;
+        }
+        .avatar-ring {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            padding: 4px;
+            background: conic-gradient(from 0deg, #c0d8e8, #d0e0ed, #b8c9d9, #d8ddef, #c0d8e8);
+            animation: rotateRing 10s linear infinite;
+            box-shadow: 0 24px 65px rgba(80, 105, 130, 0.5), 0 0 85px rgba(170, 195, 222, 0.7), 0 0 115px rgba(155, 185, 210, 0.5);
+            position: relative;
+        }
+        .avatar-ring::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            background: #fff;
+            border-radius: 50%;
+            box-shadow: 0 0 24px #fff, 0 0 45px #b0d0f0;
+            transform: translate(-50%, -50%) rotate(0deg) translateX(86px);
+            animation: flowDot1 4s linear infinite;
+            z-index: 5;
+        }
+        .avatar-ring::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 10px;
+            height: 10px;
+            background: #e0f0ff;
+            border-radius: 50%;
+            box-shadow: 0 0 28px #e8f4ff, 0 0 55px #c5ddf5;
+            transform: translate(-50%, -50%) rotate(180deg) translateX(86px);
+            animation: flowDot2 5s linear infinite;
+            z-index: 5;
+        }
+        @keyframes flowDot1 {
+            from {
+                transform: translate(-50%, -50%) rotate(0deg) translateX(86px);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(360deg) translateX(86px);
+            }
+        }
+        @keyframes flowDot2 {
+            from {
+                transform: translate(-50%, -50%) rotate(180deg) translateX(86px);
+            }
+            to {
+                transform: translate(-50%, -50%) rotate(540deg) translateX(86px);
+            }
+        }
+        @keyframes rotateRing {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .avatar-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f0f4f8, #ffffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5.2rem;
+            border: 6px solid #fff;
+            color: #8a9baa;
+            box-shadow: inset 0 2px 18px rgba(0, 0, 0, 0.06);
+            background-size: cover;
+            background-position: center;
+        }
+        .hero-title {
+            font-size: 3.4rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            position: relative;
+        }
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #9ab9d0, transparent);
+            border-radius: 3px;
+        }
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--slate);
+            font-weight: 300;
+            letter-spacing: 0.08em;
+            text-shadow: 0 0 32px rgba(175, 202, 225, 0.75);
+        }
+        .hero-tags {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .hero-tag {
+            font-size: 0.9rem;
+            padding: 10px 28px;
+            border-radius: 35px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            cursor: pointer;
+            transition: 0.5s;
+            backdrop-filter: blur(15px);
+            background: rgba(245, 248, 251, 0.58);
+            color: #4b6277;
+            box-shadow: 0 5px 18px rgba(95, 115, 135, 0.12);
+            border: none;
+            font-family: inherit;
+            outline: none;
+        }
+        .hero-tag:hover {
+            background: rgba(255, 255, 255, 0.92);
+            transform: translateY(-6px) rotateX(5deg);
+            box-shadow: 0 18px 42px rgba(90, 115, 135, 0.38), 0 0 42px rgba(170, 195, 222, 0.65);
+        }
+
+        /* 关于页 */
+        .about-layout {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            align-items: flex-start;
+        }
+        .about-left {
+            flex: 1;
+            min-width: 230px;
+        }
+        .about-right {
+            flex: 2;
+            min-width: 320px;
+        }
+        .about-avatar-large {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: var(--radius);
+            background: linear-gradient(135deg, #eef2f7, #f8fafc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 7rem;
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            box-shadow: var(--shadow-sm), 0 0 55px rgba(165, 190, 215, 0.42);
+            color: #8a9baa;
+            position: relative;
+            overflow: hidden;
+            background-size: cover;
+            background-position: center;
+        }
+        .about-avatar-large::before {
+            content: '';
+            position: absolute;
+            top: -35%;
+            left: -35%;
+            width: 170%;
+            height: 170%;
+            background: radial-gradient(ellipse at 30% 30%, rgba(205, 220, 242, 0.7), transparent 70%);
+            pointer-events: none;
+        }
+        .about-info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        .about-info-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 22px;
+            border-radius: var(--radius-xs);
+            background: rgba(255, 255, 255, 0.23);
+            font-size: 0.94rem;
+            border: 1px solid transparent;
+            transition: 0.45s;
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+            cursor: default;
+        }
+        .about-info-item.clickable {
+            cursor: pointer;
+        }
+        .about-info-item.clickable:hover {
+            background: rgba(255, 255, 255, 0.78);
+            border-color: #c5d6e5;
+            transform: translateX(10px) rotateY(3deg);
+            box-shadow: 0 12px 35px rgba(80, 100, 125, 0.28), 0 0 38px rgba(165, 190, 215, 0.45);
+        }
+        .about-info-item:hover {
+            background: rgba(255, 255, 255, 0.68);
+            border-color: #c5d6e5;
+            transform: translateX(6px);
+            box-shadow: 0 8px 25px rgba(80, 100, 125, 0.18), 0 0 28px rgba(165, 190, 215, 0.28);
+        }
+        .about-info-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            background: #eef2f7;
+            color: #5a7388;
+            box-shadow: 0 4px 14px rgba(95, 115, 135, 0.2);
+        }
+
+        /* 技能页 */
+        .skills-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+        .skill-item {
+            background: rgba(255, 255, 255, 0.23);
+            backdrop-filter: blur(18px);
+            border-radius: var(--radius-xs);
+            padding: 20px 24px;
+            border: 1px solid rgba(255, 255, 255, 0.38);
+            transition: 0.45s;
+            transform-style: preserve-3d;
+        }
+        .skill-item:hover {
+            background: rgba(255, 255, 255, 0.68);
+            box-shadow: 0 12px 42px rgba(75, 100, 125, 0.28), 0 0 42px rgba(155, 185, 210, 0.45);
+            transform: translateX(8px) rotateY(2deg);
+        }
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 500;
+            font-size: 0.95rem;
+            margin-bottom: 10px;
+            color: #3a4c5e;
+        }
+        .skill-bar-bg {
+            height: 13px;
+            border-radius: 13px;
+            background: rgba(200, 215, 228, 0.28);
+            overflow: hidden;
+        }
+        .skill-bar-fill {
+            height: 100%;
+            border-radius: 13px;
+            width: 0%;
+            transition: width 1.8s cubic-bezier(0.22, 0.61, 0.36, 1);
+            background: linear-gradient(90deg, #96b5ce, #6b8ca8);
+            box-shadow: 0 0 30px rgba(115, 150, 180, 0.95), 0 0 55px rgba(105, 140, 170, 0.55);
+            position: relative;
+        }
+        .skill-bar-fill::after {
+            content: '';
+            position: absolute;
+            right: -6px;
+            top: -4px;
+            width: 18px;
+            height: 18px;
+            background: #fff;
+            border: 2px solid #6b8ca8;
+            transform: rotate(45deg);
+            box-shadow: 0 0 16px rgba(105, 140, 170, 0.65);
+        }
+        .skill-bar-fill::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* 作品页 (学习项目) */
+        .works-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 24px;
+        }
+        .work-card {
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(22px);
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            transition: 0.6s cubic-bezier(0.25, 0.8, 0.25, 1);
+            cursor: pointer;
+            position: relative;
+            transform-style: preserve-3d;
+        }
+        .work-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(215, 232, 250, 0.65), transparent 72%);
+            opacity: 0;
+            transition: 0.5s;
+            z-index: 1;
+            border-radius: var(--radius-sm);
+        }
+        .work-card:hover::before {
+            opacity: 1;
+        }
+        .work-card:hover {
+            transform: translateY(-12px) scale(1.05) rotateX(4deg);
+            box-shadow: 0 42px 85px rgba(65, 90, 110, 0.48), 0 0 0 6px rgba(160, 185, 210, 0.65), 0 0 85px rgba(150, 180, 208, 0.55);
+        }
+        .work-card-img {
+            height: 170px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            background: linear-gradient(135deg, #f1f5f9, #f8fafc);
+            color: #8a9baa;
+            position: relative;
+            z-index: 0;
+            background-size: cover;
+            background-position: center;
+        }
+        .work-card-img::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(to top, rgba(255, 255, 255, 0.7), transparent);
+            pointer-events: none;
+        }
+        .work-card-body {
+            padding: 22px 24px;
+            position: relative;
+            z-index: 1;
+        }
+        .work-card-body h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #2f4152;
+        }
+        .work-card-body p {
+            font-size: 0.84rem;
+            color: var(--slate);
+        }
+        .work-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            padding: 4px 14px;
+            border-radius: 16px;
+            background: rgba(155, 185, 210, 0.42);
+            color: #4a6278;
+            margin-top: 10px;
+            letter-spacing: 0.06em;
+            backdrop-filter: blur(5px);
+        }
+
+        /* 联系页 */
+        .contact-layout {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        .contact-card {
+            flex: 1;
+            min-width: 170px;
+            max-width: 210px;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(22px);
+            border-radius: var(--radius);
+            padding: 38px 20px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.48);
+            box-shadow: var(--shadow-sm), 0 0 48px rgba(155, 180, 208, 0.28);
+            cursor: pointer;
+            transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 18px;
+            text-decoration: none;
+            color: inherit;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(205, 225, 246, 0.7), transparent 72%);
+            opacity: 0;
+            transition: 0.5s;
+            border-radius: var(--radius);
+            z-index: 0;
+        }
+        .contact-card:hover::before {
+            opacity: 1;
+        }
+        .contact-card>* {
+            position: relative;
+            z-index: 1;
+        }
+        .contact-card:hover {
+            transform: translateY(-12px) rotateX(5deg) scale(1.05);
+            box-shadow: 0 38px 75px rgba(60, 80, 100, 0.48), 0 0 0 6px rgba(160, 185, 210, 0.65), 0 0 90px rgba(150, 180, 208, 0.55);
+            background: rgba(255, 255, 255, 0.68);
+        }
+        .contact-card-icon {
+            font-size: 3.2rem;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #eef2f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(90, 110, 135, 0.28), 0 0 48px rgba(165, 190, 215, 0.55);
+            transition: 0.5s;
+        }
+        .contact-card:hover .contact-card-icon {
+            box-shadow: 0 18px 48px rgba(85, 110, 135, 0.5), 0 0 75px rgba(155, 185, 215, 0.75);
+            transform: scale(1.1);
+        }
+        .contact-card-label {
+            font-weight: 600;
+            font-size: 1.05rem;
+            color: #3a4c5e;
+            letter-spacing: 0.07em;
+        }
+        .contact-card-desc {
+            font-size: 0.82rem;
+            color: var(--slate);
+        }
+
+        .footer-bar {
+            position: fixed;
+            bottom: 18px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            text-align: center;
+            color: var(--slate);
+            font-size: 0.74rem;
+            letter-spacing: 0.08em;
+            opacity: 0.72;
+            pointer-events: none;
+            text-shadow: 0 0 22px rgba(175, 202, 225, 0.75);
+        }
+        .heart {
+            display: inline-block;
+            animation: heartbeat 2s ease-in-out infinite;
+            color: #7a99b5;
+        }
+        @keyframes heartbeat {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            15% {
+                transform: scale(1.35);
+            }
+            30% {
+                transform: scale(1);
+            }
+            45% {
+                transform: scale(1.25);
+            }
+            60% {
+                transform: scale(1);
+            }
+        }
+
+        /* ===== 音乐播放按钮 ===== */
+        .music-btn {
+            position: fixed;
+            bottom: 85px;
+            right: 30px;
+            z-index: 999;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.32);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.65);
+            box-shadow: 0 8px 32px rgba(65, 90, 115, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.3);
+            color: #3a4c5e;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transform-style: preserve-3d;
+            outline: none;
+        }
+        .music-btn:hover {
+            transform: translateY(-6px) scale(1.08) rotate(8deg);
+            box-shadow: 0 18px 48px rgba(65, 90, 115, 0.4), 0 0 0 4px rgba(160, 185, 210, 0.5), 0 0 60px rgba(155, 185, 215, 0.5);
+            background: rgba(255, 255, 255, 0.6);
+        }
+        .music-btn.playing {
+            animation: floatNote 3s ease-in-out infinite;
+        }
+        @keyframes floatNote {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-8px) rotate(6deg);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                top: 10px;
+                padding: 8px 10px;
+                gap: 2px;
+            }
+            .nav-btn {
+                font-size: 0.8rem;
+                padding: 8px 14px;
+            }
+            .page {
+                padding: 10px 20px 30px;
+                max-height: 75vh;
+            }
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            .page-title {
+                font-size: 1.8rem;
+            }
+            .about-layout {
+                flex-direction: column;
+            }
+            .works-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .contact-layout {
+                gap: 14px;
+            }
+            .music-btn {
+                bottom: 75px;
+                right: 16px;
+                width: 54px;
+                height: 54px;
+                font-size: 1.5rem;
+            }
+        }
+        @media (max-width: 420px) {
+            .works-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-layout {
+                flex-direction: column;
+                align-items: center;
+            }
+            .contact-card {
+                max-width: 100%;
+                flex-direction: row;
+                gap: 16px;
+                padding: 20px 24px;
+            }
+            .music-btn {
+                bottom: 70px;
+                right: 12px;
+                width: 48px;
+                height: 48px;
+                font-size: 1.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="galaxy-bg"></div>
+    <div class="star-field"></div>
+    <div class="grid-lines"></div>
+    <div class="aurora"></div>
+    <div class="icefall-container" id="icefallContainer"></div>
+    <div class="shooting-star-container" id="shootingStarContainer"></div>
+    <div class="star-dust-container" id="starDustContainer"></div>
+    <div class="light-dust-container" id="lightDustContainer"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- 背景音乐 -->
+    <audio id="bgMusic" loop preload="auto" crossorigin="anonymous">
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+        你的浏览器不支持音频播放，请更换浏览器试试～
+    </audio>
+
+    <!-- 音乐播放按钮 -->
+    <button class="music-btn" id="musicBtn" aria-label="播放/暂停背景音乐">🎵</button>
+
+    <nav class="navbar" id="navbar">
+        <button class="nav-btn active" data-page="0">🏠 首页</button>
+        <span class="nav-dot"></span>
+        <button class="nav-btn" data-page="1">✨ 关于</button>
+        <span class="nav-dot"></span>
+        <button class="nav-btn" data-page="2">🌟 技能</button>
+        <span class="nav-dot"></span>
+        <button class="nav-btn" data-page="3">🎨 作品</button>
+        <span class="nav-dot"></span>
+        <button class="nav-btn" data-page="4">💌 联系</button>
+    </nav>
+
+    <div class="pages-wrapper" id="pagesWrapper">
+
+        <!-- 首页 -->
+        <div class="page active" data-index="0">
+            <div class="hero-layout">
+                <div class="avatar-ring">
+                    <!-- 可爱表情头像 -->
+                    <div class="avatar-inner">❄️</div>
+                </div>
+                <div>
+                    <h1 class="hero-title frost-text">星 尘 集</h1>
+                    <p class="hero-subtitle"><span class="accent-dot"></span> 安静地记录学习与创作 ✨</p>
+                </div>
+                <div class="hero-tags">
+                    <button class="hero-tag" data-goto="1">❄️ 关于我</button>
+                    <button class="hero-tag" data-goto="3">☁️ 学习项目</button>
+                    <button class="hero-tag" data-goto="4">📬 联系</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 关于 -->
+        <div class="page" data-index="1">
+            <span class="section-tag">✦ About</span>
+            <h2 class="page-title"><span class="emoji">🌫️</span>关于我 <span class="accent-dot"></span></h2>
+            <div class="about-layout">
+                <div class="about-left">
+                    <!-- 可爱表情大图 -->
+                    <div class="about-avatar-large">🌸✨</div>
+                </div>
+                <div class="about-right">
+                    <div class="card" style="margin-bottom:20px;">
+                        <p style="font-size:1rem;color:#3a4c5e;"><span class="accent-dot"></span> 喜欢简洁、秩序与恰到好处的留白。用设计构建安静而有力的表达，也爱在深夜捣鼓新东西。</p>
+                    </div>
+                    <div class="about-info-grid">
+                        <div class="about-info-item"><span class="about-info-icon">📍</span><span><strong>城市：</strong>郑州 / 洛阳</span></div>
+                        <div class="about-info-item clickable" id="goto-skills"><span class="about-info-icon">💼</span><span><strong>职业：</strong>学生</span></div>
+                        <div class="about-info-item clickable" id="goto-works"><span class="about-info-icon">🎓</span><span><strong>专业：</strong>计算机应用技术</span></div>
+                        <div class="about-info-item"><span class="about-info-icon">☕</span><span><strong>爱好：</strong>阅读 / 摄影 / 茶</span></div>
+                        <div class="about-info-item"><span class="about-info-icon">🐱</span><span><strong>宠物：</strong>布丁 </span></div>
+                        <div class="about-info-item clickable" id="mbti-info"><span class="about-info-icon">🦋</span><span><strong>MBTI：</strong>INFP </span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技能 -->
+        <div class="page" data-index="2">
+            <span class="section-tag">✦ Skills</span>
+            <h2 class="page-title"><span class="emoji">❄️</span>专业技能 <span class="accent-dot"></span></h2>
+            <div class="skills-layout">
+                <div class="skill-item"><div class="skill-label"><span>📐 界面设计</span><span>82%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="82%"></div></div></div>
+                <div class="skill-item"><div class="skill-label"><span>🖋️ 极简插画</span><span>90%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="90%"></div></div></div>
+                <div class="skill-item"><div class="skill-label"><span>💻 前端开发</span><span>68%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="68%"></div></div></div>
+                <div class="skill-item"><div class="skill-label"><span>📸 冷调摄影</span><span>75%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="75%"></div></div></div>
+                <div class="skill-item"><div class="skill-label"><span>🎞️ 视频剪辑</span><span>70%</span></div><div class="skill-bar-bg"><div class="skill-bar-fill" data-width="70%"></div></div></div>
+            </div>
+        </div>
+
+        <!-- 作品 (学习项目) -->
+        <div class="page" data-index="3">
+            <span class="section-tag">✦ Portfolio</span>
+            <h2 class="page-title"><span class="emoji">☁️</span>学习项目 <span class="accent-dot"></span></h2>
+            <div class="works-grid">
+                <div class="work-card">
+                    <div class="work-card-img">📚</div>
+                    <div class="work-card-body"><h3>课程表小助手</h3><p>课表管理 & 作业提醒</p><span class="work-badge">Vue.js</span></div>
+                </div>
+                <div class="work-card">
+                    <div class="work-card-img">✏️</div>
+                    <div class="work-card-body"><h3>笔记整理系统</h3><p>Markdown + 标签分类</p><span class="work-badge">React</span></div>
+                </div>
+                <div class="work-card">
+                    <div class="work-card-img">💻</div>
+                    <div class="work-card-body"><h3>个人博客主题</h3><p>极简风格博客设计</p><span class="work-badge">HTML/CSS</span></div>
+                </div>
+                <div class="work-card">
+                    <div class="work-card-img">📅</div>
+                    <div class="work-card-body"><h3>倒计时小工具</h3><p>考试日 & 事件倒计时</p><span class="work-badge">JavaScript</span></div>
+                </div>
+                <div class="work-card">
+                    <div class="work-card-img">🧮</div>
+                    <div class="work-card-body"><h3>计算器应用</h3><p>基础运算 + 历史记录</p><span class="work-badge">Python</span></div>
+                </div>
+                <div class="work-card">
+                    <div class="work-card-img">🎨</div>
+                    <div class="work-card-body"><h3>设计作品集</h3><p>课程作业 & 练习作品</p><span class="work-badge">Figma</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 联系 -->
+        <div class="page" data-index="4">
+            <span class="section-tag">✦ Contact</span>
+            <h2 class="page-title"><span class="emoji">📬</span>联系我 <span class="accent-dot"></span></h2>
+            <div class="card" style="margin-bottom:24px; text-align:center;">
+                <p style="color:#3a4c5e;">如果你也喜欢清冷极简的风格，欢迎来这些地方找我玩～</p>
+            </div>
+            <div class="contact-layout">
+                <a href="mailto:hello@chillzone.site" class="contact-card">
+                    <div class="contact-card-icon">✉️</div><span class="contact-card-label">邮件</span><span class="contact-card-desc">直接写信给我</span>
+                </a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <div class="contact-card-icon">🐙</div><span class="contact-card-label">GitHub</span><span class="contact-card-desc">查看代码仓库</span>
+                </a>
+                <a href="https://www.xiaohongshu.com" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <div class="contact-card-icon">📕</div><span class="contact-card-label">小红书</span><span class="contact-card-desc">关注我的动态</span>
+                </a>
+                <a href="https://weibo.com" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <div class="contact-card-icon">🕊️</div><span class="contact-card-label">微博</span><span class="contact-card-desc">日常碎碎念</span>
+                </a>
+                <a href="https://www.bilibili.com" target="_blank" rel="noopener noreferrer" class="contact-card">
+                    <div class="contact-card-icon">📺</div><span class="contact-card-label">哔哩哔哩</span><span class="contact-card-desc">偶尔发发视频</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer-bar">© 2026 星尘集 · 用<span class="heart">🩶</span>制作 · 感谢你来</div>
+
+    <script>
+        (function() {
+            const iceC = document.getElementById('icefallContainer');
+            const shootC = document.getElementById('shootingStarContainer');
+            const dustC = document.getElementById('starDustContainer');
+            const lightC = document.getElementById('lightDustContainer');
+
+            function createIce() {
+                const c = document.createElement('div');
+                c.className = 'ice-crystal';
+                const s = Math.random() * 6 + 4;
+                c.style.width = s + 'px';
+                c.style.height = s + 'px';
+                c.style.left = Math.random() * 100 + '%';
+                c.style.animationDuration = Math.random() * 10 + 10 + 's';
+                c.style.animationDelay = Math.random() * 6 + 's';
+                iceC.appendChild(c);
+                setTimeout(() => c.remove(), 18000);
+            }
+            for (let i = 0; i < 55; i++) setTimeout(createIce, i * 150);
+            setInterval(createIce, 1200);
+
+            function createShootingStar() {
+                const s = document.createElement('div');
+                s.className = 'shooting-star';
+                s.style.left = Math.random() * 65 + 18 + '%';
+                s.style.top = Math.random() * 25 + '%';
+                s.style.animationDuration = Math.random() * 3 + 3 + 's';
+                s.style.animationDelay = Math.random() * 6 + 's';
+                shootC.appendChild(s);
+                setTimeout(() => s.remove(), 10000);
+            }
+            for (let i = 0; i < 9; i++) setTimeout(createShootingStar, i * 1400);
+            setInterval(createShootingStar, 4800);
+
+            function createStarDust() {
+                const d = document.createElement('div');
+                d.className = 'star-dust';
+                d.style.left = Math.random() * 100 + '%';
+                d.style.animationDuration = Math.random() * 8 + 8 + 's';
+                d.style.animationDelay = Math.random() * 5 + 's';
+                dustC.appendChild(d);
+                setTimeout(() => d.remove(), 15000);
+            }
+            for (let i = 0; i < 28; i++) setTimeout(createStarDust, i * 280);
+            setInterval(createStarDust, 1900);
+
+            function createLightDust() {
+                const l = document.createElement('div');
+                l.className = 'light-dust';
+                l.style.left = Math.random() * 100 + '%';
+                l.style.animationDuration = Math.random() * 12 + 15 + 's';
+                l.style.animationDelay = Math.random() * 8 + 's';
+                lightC.appendChild(l);
+                setTimeout(() => l.remove(), 25000);
+            }
+            for (let i = 0; i < 20; i++) setTimeout(createLightDust, i * 400);
+            setInterval(createLightDust, 3000);
+
+            const glow = document.getElementById('cursorGlow');
+            document.addEventListener('mousemove', e => {
+                glow.style.left = e.clientX + 'px';
+                glow.style.top = e.clientY + 'px';
+                glow.style.opacity = '1';
+            });
+            document.addEventListener('mouseleave', () => glow.style.opacity = '0');
+
+            document.addEventListener('click', e => {
+                const ripple = document.createElement('div');
+                ripple.className = 'ripple';
+                ripple.style.left = e.clientX + 'px';
+                ripple.style.top = e.clientY + 'px';
+                document.body.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 1200);
+            });
+
+            document.querySelectorAll('.card').forEach(card => {
+                card.addEventListener('mousemove', e => {
+                    const r = card.getBoundingClientRect();
+                    card.style.setProperty('--mouse-x', ((e.clientX - r.left) / r.width) * 100 + '%');
+                    card.style.setProperty('--mouse-y', ((e.clientY - r.top) / r.height) * 100 + '%');
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.setProperty('--mouse-x', '50%');
+                    card.style.setProperty('--mouse-y', '50%');
+                });
+            });
+
+            const pages = document.querySelectorAll('.page');
+            const navBtns = document.querySelectorAll('.nav-btn');
+            let current = 0,
+                trans = false;
+
+            function switchPage(idx, dir) {
+                if (trans || idx === current || idx < 0 || idx >= pages.length) return;
+                trans = true;
+                const oldP = pages[current],
+                    newP = pages[idx];
+                oldP.classList.add(dir === 'next' ? 'exit-up' : 'exit-down');
+                oldP.classList.remove('active');
+                newP.classList.add('active');
+                newP.scrollTop = 0;
+                newP.querySelectorAll('.skill-bar-fill[data-width]').forEach(b => {
+                    b.style.width = '0%';
+                    setTimeout(() => b.style.width = b.getAttribute('data-width'), 180);
+                });
+                navBtns.forEach((b, i) => b.classList.toggle('active', i === idx));
+                setTimeout(() => {
+                    oldP.classList.remove('exit-up', 'exit-down');
+                    current = idx;
+                    trans = false;
+                }, 700);
+            }
+            navBtns.forEach(b => b.addEventListener('click', () => {
+                const i = parseInt(b.getAttribute('data-page'));
+                switchPage(i, i > current ? 'next' : 'prev');
+            }));
+            document.querySelectorAll('.hero-tag[data-goto]').forEach(t => t.addEventListener('click', () => {
+                const i = parseInt(t.getAttribute('data-goto'));
+                switchPage(i, i > current ? 'next' : 'prev');
+            }));
+            document.addEventListener('keydown', e => {
+                if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    switchPage(Math.min(current + 1, pages.length - 1), 'next');
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    switchPage(Math.max(current - 1, 0), 'prev');
+                }
+            });
+            let tx = 0,
+                ty = 0;
+            document.addEventListener('touchstart', e => {
+                tx = e.touches[0].clientX;
+                ty = e.touches[0].clientY;
+            }, { passive: true });
+            document.addEventListener('touchend', e => {
+                const dx = e.changedTouches[0].clientX - tx,
+                    dy = e.changedTouches[0].clientY - ty;
+                if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 40) switchPage(dx < 0 ? Math.min(current +
+                    1, pages.length - 1) : Math.max(current - 1, 0), dx < 0 ? 'next' : 'prev');
+            });
+
+            document.getElementById('goto-skills')?.addEventListener('click', () => {
+                switchPage(2, current < 2 ? 'next' : 'prev');
+                setTimeout(() => alert('✨ 这是我的专业技能页面～'), 400);
+            });
+            document.getElementById('goto-works')?.addEventListener('click', () => {
+                switchPage(3, current < 3 ? 'next' : 'prev');
+                setTimeout(() => alert('🎨 这里是我的学习项目！'), 400);
+            });
+            document.getElementById('mbti-info')?.addEventListener('click', () => {
+                alert('🦋 INFP · 调停者\n\n理想主义者，内心充满热情与想象力。');
+            });
+
+            document.querySelectorAll('.work-card').forEach(c => c.addEventListener('click', () => alert('🌫️ 项目详情（演示）')));
+            document.querySelectorAll('.page.active .skill-bar-fill[data-width]').forEach(b => b.style.width = b
+                .getAttribute('data-width'));
+
+            // ===== 音乐控制 =====
+            const audio = document.getElementById('bgMusic');
+            const musicBtn = document.getElementById('musicBtn');
+            let isPlaying = false;
+
+            // 尝试自动播放（会被浏览器拦截，但作为备选）
+            audio.volume = 0.4; // 音量调低一些更舒适
+
+            musicBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                if (isPlaying) {
+                    audio.pause();
+                    musicBtn.textContent = '🎵';
+                    musicBtn.classList.remove('playing');
+                    isPlaying = false;
+                } else {
+                    // 用户手势触发播放
+                    audio.play().then(() => {
+                        musicBtn.textContent = '🎶';
+                        musicBtn.classList.add('playing');
+                        isPlaying = true;
+                    }).catch(err => {
+                        // 如果播放失败，提示用户
+                        alert('✨ 点击页面任意位置后，再点音乐按钮即可播放～');
+                        console.warn('音频播放被阻止:', err);
+                    });
+                }
+            });
+
+            // 点击页面任意位置尝试恢复播放（解决部分浏览器严格限制）
+            document.addEventListener('click', function initAudio() {
+                if (!isPlaying && audio.paused) {
+                    audio.play().then(() => {
+                        musicBtn.textContent = '🎶';
+                        musicBtn.classList.add('playing');
+                        isPlaying = true;
+                        // 播放成功后移除该监听，避免重复触发
+                        document.removeEventListener('click', initAudio);
+                    }).catch(() => {});
+                }
+            }, { once: false });
+
+            // 音频播放结束后自动循环（已设置 loop，但为防止意外）
+            audio.addEventListener('ended', () => {
+                if (isPlaying) {
+                    audio.play().catch(() => {});
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
+    
+  </body>
+  
+</html>
